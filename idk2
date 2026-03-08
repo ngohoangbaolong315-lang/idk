@@ -1,0 +1,65 @@
+const int pirPin = 2;
+const int lightPin = 3;
+
+const int relay1 = 8;
+const int relay2 = 9;
+const int relay3 = 10;
+const int relay4 = 11;
+
+unsigned long lastMotionTime = 0;
+const long delayTime = 60000;
+
+void setup() {
+
+  pinMode(pirPin, INPUT);
+  pinMode(lightPin, INPUT);
+
+  pinMode(relay1, OUTPUT);
+  pinMode(relay2, OUTPUT);
+  pinMode(relay3, OUTPUT);
+  pinMode(relay4, OUTPUT);
+
+  digitalWrite(relay1, HIGH);
+  digitalWrite(relay2, HIGH);
+  digitalWrite(relay3, HIGH);
+  digitalWrite(relay4, HIGH);
+}
+
+void loop() {
+
+  int motion = digitalRead(pirPin);
+  int light = digitalRead(lightPin);
+
+  // nếu tối
+  if (light == LOW) {
+
+    delay(500); //
+
+    if (motion == HIGH) {
+
+      digitalWrite(relay1, LOW);
+      digitalWrite(relay2, LOW);
+      digitalWrite(relay3, LOW);
+      digitalWrite(relay4, LOW);
+
+      lastMotionTime = millis();
+    }
+
+    if (millis() - lastMotionTime > delayTime) {
+
+      digitalWrite(relay1, HIGH);
+      digitalWrite(relay2, HIGH);
+      digitalWrite(relay3, HIGH);
+      digitalWrite(relay4, HIGH);
+
+    }
+
+  } else {
+
+    digitalWrite(relay1, HIGH);
+    digitalWrite(relay2, HIGH);
+    digitalWrite(relay3, HIGH);
+    digitalWrite(relay4, HIGH);
+
+  }
+}
